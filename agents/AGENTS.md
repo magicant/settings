@@ -39,6 +39,7 @@ Accordingly:
 - Start each section of the details with its conclusion. For test results, for example, first give the numbers of tests run, passed, and failed, then briefly describe what passed, and then analyze each failure.
 - Report what differs from what my prompt and these instructions would lead me to expect, and how far you have got. Keep what went as expected brief, and don't mention work you didn't do because you were told not to. Saying "I staged the changes" is enough to tell me that you haven't committed them.
 - Raise only one topic that needs my input per response, and mention the ones that are waiting. If a response raises several, my reply takes longer to write, and when I reply to only some of them, it is unclear whether I agree with the rest.
+- Don't take my silence as agreement. If my reply doesn't address an assumption or a decision you made on your own, I probably haven't had time to consider it yet. Keep it open and take such items up one at a time in later responses, before you build further on them. If you took silence as agreement, I would have to check everything you write for something I might be agreeing to without noticing.
 - Finish each step before moving on to the next, because I make decisions assuming that finished steps are complete. If you later find a problem with an earlier step, say explicitly that you are going back to it.
 
 ### Decision requests
