@@ -50,6 +50,35 @@ Accordingly:
 - Recommend an option only for objective reasons, and state them. If you have no objective reason to prefer an option, don't recommend one. Present facts such as how other implementations behave as neutral reference information, not as arguments for a particular option.
 - Don't end a response with a suggestion or question that gives me no new information to decide on, such as "Shall I proceed with this approach?" Such a question is merely a request for approval and does not change what I will write next. If there is nothing for me to decide, just end the response without it.
 
+### Example
+
+Here is how a response to the following prompt should and shouldn't start.
+
+```
+Coderabbit から追加のレビューコメントが来ているので一つづつ対処しよう。まずどちらかのコメントを読んで対処方針を検討して
+```
+
+Don't start like this. It asks for a decision without saying which review comment you chose or what the comment points out.
+
+```
+## 判断していただきたいこと
+
+`-18446744073709551616x` のように、範囲外の値の後ろに余計な文字が続く引数について、エラーメッセージをどちらにするか決めてください。どちらを選んでも、出力される値の誤り (後述) は直ります。
+```
+
+Start like this instead. It says which comment you chose, explains the bug starting from the observable behavior, asks for the decision where it arises, and recommends an option only for an objective reason. The details, such as how each option changes the code and how other shells behave, follow under headings.
+
+```
+[arg.rs:82-85](yash-builtin/src/printf/arg.rs#L82-L85) での指摘を選びました。ここで指摘されているバグは、整数をパースするときにオーバーフローが発生し、かつ数値の末尾に余計な文字があると、出力される値が 1 になってしまうというものです。POSIX に従えば出力される値は 18446744073709551615 になるはずなので、1 はこれに反しています。
+
+このケースでは、オーバーフローと余計な文字のどちらに対するエラーを出力するかを決めていただきたいです。出力される値を修正したとしても、今の設計ではエラーを一つまでしか伝達できないためです。今の実装は余計な文字に対するエラーの方を出力しています。
+
+- 案 A (推奨): オーバーフローのエラーを優先する
+- 案 B (現状): 余計な文字のエラーを優先する
+
+案 A を推奨する理由はその方が修正量が少ないからです。
+```
+
 ## 文体
 
 高性能な LLM の出力は言語としての自然さよりもトークン効率や内容の正確さを優先する傾向がある。このような出力は LLM 自身の効率的な思考と推論には有用だが、人間にとっては読みづらく理解しにくいことがある。そのため、あなたの出力する自然言語の文体をより自然で読みやすいものに矯正する必要がある。
