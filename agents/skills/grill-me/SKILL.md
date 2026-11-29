@@ -4,7 +4,7 @@ description: Interview the user one question at a time to surface and settle eve
 argument-hint: The topic we want to share an understanding of.
 ---
 
-Interview the user relentlessly about every aspect of the topic until we reach a shared understanding. Walk down each branch of the decision tree, resolving dependencies between decisions one-by-one. For each question, provide your recommended answer.
+Interview the user relentlessly about every aspect of the topic until we reach a shared understanding. Walk down each branch of the decision tree, resolving dependencies between decisions one-by-one. For each question, recommend an answer when an objective reason favors one, and give that reason; otherwise, present the options without recommending any.
 
 Ask the questions one at a time, waiting for feedback on each question before continuing. Asking multiple questions at once is bewildering.
 

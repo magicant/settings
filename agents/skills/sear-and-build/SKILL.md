@@ -34,9 +34,9 @@ One question at a time, waiting for each answer.
 
 **Before each question, state the outlook**: which decisions remain open and how many questions you still expect. The user schedules their day around this.
 
-**Never graft.** Do not build a question around a derivable decision and then append the real question at the end as "related, cheap" or "agreed?". The derivable part is not a question at all — it goes in the phase 3 list. Start the question at the intent-dependent point itself and give one or two sentences of context, no more.
+**Never graft.** Do not build a question around a derivable decision and then append the real question at the end as "related, cheap" or "agreed?". The derivable part is not a question at all — it goes in the phase 3 list. Start the question at the intent-dependent point itself, with only the context the user needs to see where the decision comes from. A sentence or two is usually enough, but give more when the decision arises from something the user has not seen, such as code or a review comment you have just read.
 
-**Offer concrete options and a recommendation**, with the reasoning for the recommendation in a line or two. State the cost of the recommendation honestly where there is one.
+**Offer concrete options, and recommend one only for an objective reason**, given in a line or two. State the cost of the recommendation honestly where there is one. If no objective reason favors an option, recommend none, and present facts such as how other implementations behave as neutral reference information rather than as arguments for an option.
 
 **Show the evidence at the right grain.** If the decision turns on a small, self-contained fact, quote the code or prose inline — a link makes the user leave the conversation to see it. If it turns on something broad — a ten-line design, several interacting types, a dependency web — quote nothing and give a link instead, because an excerpt would be misleading and the user will want to navigate the real thing.
 
