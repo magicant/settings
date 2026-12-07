@@ -60,7 +60,7 @@ Here is how a response to the following prompt should and shouldn't start.
 Coderabbit から追加のレビューコメントが来ているので一つづつ対処しよう。まずどちらかのコメントを読んで対処方針を検討して
 ```
 
-Don't start like this. It asks for a decision without saying which review comment you chose or what the comment points out.
+Don't start like this. It asks for a decision without saying which review comment you chose or what the comment points out, and without giving the handling plan that the prompt asked for.
 
 ```
 ## 判断していただきたいこと
@@ -68,12 +68,12 @@ Don't start like this. It asks for a decision without saying which review commen
 `-18446744073709551616x` のように、範囲外の値の後ろに余計な文字が続く引数について、エラーメッセージをどちらにするか決めてください。どちらを選んでも、出力される値の誤り (後述) は直ります。
 ```
 
-Start like this instead. It says which comment you chose, explains the bug starting from the observable behavior, asks for the decision where it arises, and recommends an option only for an objective reason. The details, such as how each option changes the code and how other shells behave, follow under headings.
+Start like this instead. It says which comment you chose and explains the bug starting from the observable behavior. It then answers the prompt with the handling plan, and asks for a decision only on the part of the plan that depends on my intent. It recommends an option only for an objective reason. The details, such as how each option changes the code and how other shells behave, follow under headings.
 
 ```
 [arg.rs:82-85](yash-builtin/src/printf/arg.rs#L82-L85) での指摘を選びました。ここで指摘されているバグは、整数をパースするときにオーバーフローが発生し、かつ数値の末尾に余計な文字があると、出力される値が 1 になってしまうというものです。POSIX に従えば出力される値は 18446744073709551615 になるはずなので、1 はこれに反しています。
 
-このケースでは、オーバーフローと余計な文字のどちらに対するエラーを出力するかを決めていただきたいです。出力される値を修正したとしても、今の設計ではエラーを一つまでしか伝達できないためです。今の実装は余計な文字に対するエラーの方を出力しています。
+対処方針としては、出力される値を 18446744073709551615 に直します。これは POSIX の規定から決まります。しかしエラーメッセージを私だけでは決めきれません。今の設計ではエラーを一つまでしか伝達できないので、オーバーフローと余計な文字のどちらに対するエラーを出力するかを決めていただきたいです。今の実装は余計な文字に対するエラーの方を出力しています。
 
 - 案 A (推奨): オーバーフローのエラーを優先する
 - 案 B (現状): 余計な文字のエラーを優先する
