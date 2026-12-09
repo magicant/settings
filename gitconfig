@@ -1,5 +1,6 @@
 [alias]
 	b = branch
+	ff = fast-forward
 	graph = log --graph --oneline
 	incoming = log ..@{u}
 	outgoing = log @{u}..

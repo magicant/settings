@@ -1,0 +1,80 @@
+#!/bin/sh
+
+set -Ceu
+
+print_help() {
+    cat <<END
+Usage: ${0##*/} [-h] [<branch>...]
+
+Fast-forward local branches to their upstream tracking branches.
+If no branches are specified, all local branches with an upstream branch are
+processed.
+END
+}
+
+while getopts h opt; do
+    case "$opt" in
+        (h)
+            print_help
+            exit 0
+            ;;
+        (*)
+            exit 2
+            ;;
+    esac
+done
+shift "$((OPTIND - 1))"
+
+current_branch=$(git branch --show-current)
+
+if [ "$#" -eq 0 ]; then
+    set -- $(git for-each-ref --format='%(refname:strip=2) %(upstream)' refs/heads |
+        while IFS=' ' read -r branch upstream; do
+            if [ -n "$upstream" ] && git rev-parse --verify --quiet "$upstream" >/dev/null; then
+                printf '%s\n' "$branch"
+            fi
+        done)
+fi
+
+status=0
+
+for branch do
+    if ! local_rev=$(git rev-parse --verify --quiet "refs/heads/$branch"); then
+        printf '%s: branch '\''%s'\'' does not exist\n' "${0##*/}" "$branch" >&2
+        status=1
+        continue
+    fi
+
+    if ! upstream=$(git rev-parse --symbolic-full-name --quiet "$branch@{upstream}" 2>/dev/null) ||
+       ! upstream_rev=$(git rev-parse --verify --quiet "$upstream"); then
+        printf '%s: branch '\''%s'\'' has no upstream branch\n' "${0##*/}" "$branch" >&2
+        status=1
+        continue
+    fi
+
+    if [ "$local_rev" = "$upstream_rev" ] ||
+       git merge-base --is-ancestor "$upstream_rev" "$local_rev"; then
+        continue
+    fi
+
+    if ! git merge-base --is-ancestor "$local_rev" "$upstream_rev"; then
+        printf '%s: cannot fast-forward '\''%s'\'' to '\''%s'\'' (branches have diverged)\n' \
+            "${0##*/}" "$branch" "${upstream#refs/remotes/}" >&2
+        status=1
+        continue
+    fi
+
+    if [ "$branch" = "$current_branch" ]; then
+        git merge --ff-only "$upstream" || status=1
+    elif git worktree list --porcelain | grep -Fqx "branch refs/heads/$branch"; then
+        printf '%s: cannot fast-forward '\''%s'\'' (checked out in another worktree)\n' \
+            "${0##*/}" "$branch" >&2
+        status=1
+    else
+        git fetch --no-write-fetch-head . "$upstream:refs/heads/$branch" || status=1
+    fi
+done
+
+exit "$status"
+
+# vim: ft=sh et sw=4 sts=4
