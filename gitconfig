@@ -56,7 +56,7 @@
 	ff = only
 [rebase]
 	autosquash = true
-        stat = true
+	stat = true
 [rerere]
 	enabled = true
 [stash]
@@ -124,3 +124,4 @@
 [user]
 	name = WATANABE Yuki
 	email = magicant@wonderwand.net
+# vim: ft=gitconfig noet ts=8 sts=0 sw=0
